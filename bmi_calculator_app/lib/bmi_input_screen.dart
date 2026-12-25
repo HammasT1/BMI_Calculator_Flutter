@@ -1,6 +1,9 @@
 import 'package:bmi_calculator_app/bmi_result_screen.dart';
 import 'package:flutter/material.dart';
 import 'bmi_calculator.dart';
+import 'bmi_record.dart';
+import 'history_screen.dart';
+import 'history_storage.dart';
 
 class BMIInputScreen extends StatefulWidget {
   const BMIInputScreen({super.key});
@@ -177,6 +180,14 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
     if (weight != null && weight > 0 && height != null && height > 0) {
       final bmi = BMICalculator.calculateBMI(weight, height / 100); // Convert cm to meters
       final category = BMICalculator.getBMICategory(bmi);
+      HistoryStorage.add(BMIRecord(
+        bmi: bmi,
+        category: category,
+        weightKg: weight,
+        heightCm: height,
+        unitSystem: _unitSystem,
+        date: DateTime.now(),
+      ));
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -206,6 +217,16 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
           ),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.history, color: Colors.white),
+            tooltip: 'History',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const HistoryScreen()),
+            ),
+          ),
+        ],
         elevation: 0,
         backgroundColor: Colors.transparent,
         flexibleSpace: Container(

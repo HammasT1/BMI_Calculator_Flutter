@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'category_style.dart';
+
 class BMIResultScreen extends StatefulWidget {
   final double bmi;
   final String category;
@@ -28,20 +30,7 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
   }
 
   /// Colour that represents the BMI category on the result card.
-  Color get _categoryColor {
-    switch (widget.category) {
-      case 'Underweight':
-        return Colors.blue.shade700;
-      case 'Normal':
-        return Colors.green.shade700;
-      case 'Overweight':
-        return Colors.orange.shade800;
-      case 'Obese':
-        return Colors.red.shade700;
-      default:
-        return Colors.teal;
-    }
-  }
+  Color get _categoryColor => categoryColor(widget.category);
 
   @override
   void dispose() {
