@@ -27,6 +27,22 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
     _controller.forward();
   }
 
+  /// Colour that represents the BMI category on the result card.
+  Color get _categoryColor {
+    switch (widget.category) {
+      case 'Underweight':
+        return Colors.blue.shade700;
+      case 'Normal':
+        return Colors.green.shade700;
+      case 'Overweight':
+        return Colors.orange.shade800;
+      case 'Obese':
+        return Colors.red.shade700;
+      default:
+        return Colors.teal;
+    }
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -78,7 +94,7 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
               child: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.teal.withOpacity(0.1), Colors.white],
+                    colors: [_categoryColor.withValues(alpha: 0.12), Colors.white],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -103,27 +119,34 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                         height: 100,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.teal.withOpacity(0.2),
-                          border: Border.all(color: Colors.teal, width: 2),
+                          color: _categoryColor.withValues(alpha: 0.15),
+                          border: Border.all(color: _categoryColor, width: 3),
                         ),
                         child: Center(
                           child: Text(
                             widget.bmi.toStringAsFixed(1),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 36,
                               fontWeight: FontWeight.bold,
-                              color: Colors.teal,
+                              color: _categoryColor,
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      Text(
-                        'Category: ${widget.category}',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.teal.shade700,
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: _categoryColor,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Text(
+                          widget.category,
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 32),
