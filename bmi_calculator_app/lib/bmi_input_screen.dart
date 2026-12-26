@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_theme.dart';
 import 'bmi_calculator.dart';
 import 'bmi_record.dart';
+import 'goal_screen.dart';
 import 'history_screen.dart';
 import 'history_storage.dart';
 
@@ -221,6 +222,16 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
         centerTitle: true,
         actions: [
           const ThemeModeButton(),
+          IconButton(
+            icon: const Icon(Icons.flag, color: Colors.white),
+            tooltip: 'Goal',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => GoalScreen(unitSystem: _unitSystem),
+              ),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.history, color: Colors.white),
             tooltip: 'History',
