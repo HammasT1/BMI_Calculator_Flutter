@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_theme.dart';
 import 'bmi_record.dart';
 import 'category_style.dart';
 import 'history_storage.dart';
@@ -97,15 +98,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.white),
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.teal, Colors.tealAccent],
+              colors: AppTheme.appBarGradient(context),
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
         ),
         actions: [
+          const ThemeModeButton(),
           if (records != null && records.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.delete_sweep),
@@ -115,15 +117,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.white, Color(0xFFE0F2F1)],
+            colors: AppTheme.backgroundGradient(context).reversed.toList(),
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
         ),
         child: records == null
-            ? const Center(child: CircularProgressIndicator(color: Colors.teal))
+            ? Center(child: CircularProgressIndicator(color: AppTheme.accent(context)))
             : records.isEmpty
                 ? _buildEmpty()
                 : _buildList(records),
@@ -132,20 +134,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Widget _buildEmpty() {
+    final accent = AppTheme.accent(context);
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.history, size: 72, color: Colors.teal.shade200),
+          Icon(Icons.history, size: 72, color: accent.withValues(alpha: 0.6)),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'No results yet',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.teal),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: accent),
           ),
           const SizedBox(height: 4),
           Text(
             'Your BMI calculations will appear here.',
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -158,7 +161,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       itemCount: records.length,
       itemBuilder: (context, index) {
         final record = records[index];
-        final color = categoryColor(record.category);
+        final color = categoryColor(record.category, dark: AppTheme.isDark(context));
         return Dismissible(
           key: ObjectKey(record),
           direction: DismissDirection.endToStart,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_theme.dart';
 
 import 'category_style.dart';
 
@@ -30,7 +31,9 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
   }
 
   /// Colour that represents the BMI category on the result card.
-  Color get _categoryColor => categoryColor(widget.category);
+  bool get _dark => AppTheme.isDark(context);
+
+  Color get _categoryColor => categoryColor(widget.category, dark: _dark);
 
   @override
   void dispose() {
@@ -54,9 +57,9 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
         elevation: 0,
         backgroundColor: Colors.transparent,
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.teal, Colors.tealAccent],
+              colors: AppTheme.appBarGradient(context),
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -65,9 +68,9 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
       ),
       extendBodyBehindAppBar: true,
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.tealAccent, Colors.white],
+            colors: AppTheme.backgroundGradient(context),
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -83,7 +86,10 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
               child: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [_categoryColor.withValues(alpha: 0.12), Colors.white],
+                    colors: [
+                      _categoryColor.withValues(alpha: 0.12),
+                      Theme.of(context).cardColor,
+                    ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -94,12 +100,12 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      Text(
                         'Your BMI Results',
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w600,
-                          color: Colors.teal,
+                          color: AppTheme.accent(context),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -131,10 +137,10 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                         ),
                         child: Text(
                           widget.category,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: onCategoryColor(dark: _dark),
                           ),
                         ),
                       ),
@@ -161,7 +167,7 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.teal.withOpacity(0.4),
+                                  color: Colors.teal.withValues(alpha: 0.4),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),

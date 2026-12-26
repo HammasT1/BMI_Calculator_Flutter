@@ -1,5 +1,6 @@
 import 'package:bmi_calculator_app/bmi_result_screen.dart';
 import 'package:flutter/material.dart';
+import 'app_theme.dart';
 import 'bmi_calculator.dart';
 import 'bmi_record.dart';
 import 'history_screen.dart';
@@ -104,24 +105,25 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
   }
 
   InputDecoration _inputDecoration(String label, IconData? icon) {
+    final accent = AppTheme.accent(context);
     return InputDecoration(
       labelText: label,
-      labelStyle: const TextStyle(color: Colors.teal),
-      prefixIcon: icon == null ? null : Icon(icon, color: Colors.teal),
+      labelStyle: TextStyle(color: accent),
+      prefixIcon: icon == null ? null : Icon(icon, color: accent),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.teal),
+        borderSide: BorderSide(color: accent),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.teal),
+        borderSide: BorderSide(color: accent),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.teal, width: 2),
+        borderSide: BorderSide(color: accent, width: 2),
       ),
       filled: true,
-      fillColor: Colors.teal.withOpacity(0.05),
+      fillColor: accent.withValues(alpha: 0.05),
       contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
     );
   }
@@ -138,8 +140,8 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
       style: SegmentedButton.styleFrom(
         selectedBackgroundColor: Colors.teal,
         selectedForegroundColor: Colors.white,
-        foregroundColor: Colors.teal,
-        side: const BorderSide(color: Colors.teal),
+        foregroundColor: AppTheme.accent(context),
+        side: BorderSide(color: AppTheme.accent(context)),
       ),
     );
   }
@@ -218,6 +220,7 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
         ),
         centerTitle: true,
         actions: [
+          const ThemeModeButton(),
           IconButton(
             icon: const Icon(Icons.history, color: Colors.white),
             tooltip: 'History',
@@ -230,9 +233,9 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
         elevation: 0,
         backgroundColor: Colors.transparent,
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.teal, Colors.tealAccent],
+              colors: AppTheme.appBarGradient(context),
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -241,9 +244,9 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
       ),
       extendBodyBehindAppBar: true,
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.tealAccent, Colors.white],
+            colors: AppTheme.backgroundGradient(context),
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -264,12 +267,12 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
+                      Text(
                         'Enter Your Details',
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w600,
-                          color: Colors.teal,
+                          color: AppTheme.accent(context),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -308,7 +311,7 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.teal.withOpacity(0.4),
+                                  color: Colors.teal.withValues(alpha: 0.4),
                                   blurRadius: 8,
                                   offset: const Offset(0, 4),
                                 ),
