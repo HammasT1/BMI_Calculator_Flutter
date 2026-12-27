@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="BMI Calculator – Flutter app">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#004D40"/>
+      <stop offset="45%" stop-color="#00897B">
+        <animate attributeName="stop-color" values="#00897B;#009688;#26A69A;#00897B" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#1DE9B6">
+        <animate attributeName="stop-color" values="#1DE9B6;#64FFDA;#1DE9B6" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#009688"/>
+      <stop offset="100%" stop-color="#64FFDA"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="1200" height="340" rx="24"/></clipPath>
+  </defs>
+  <style>
+    .t1 { font: 800 64px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #FFFFFF; letter-spacing: 0.5px; }
+    .t2 { font: 500 24px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #E0F2F1; }
+    .chip { font: 600 16px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #004D40; }
+    .rise { opacity: 0; animation: rise 1s ease-out forwards; }
+    .d1 { animation-delay: .15s; } .d2 { animation-delay: .45s; } .d3 { animation-delay: .75s; }
+    .gauge { opacity: 0; animation: fade 1.2s ease-out .3s forwards; }
+    .tick { font: 600 15px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #E0F2F1; opacity: .9; }
+    .val { font: 800 40px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #FFFFFF; }
+    .cat { font: 700 18px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #43A047; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { to { opacity: 1; } }
+  </style>
+  <g clip-path="url(#frame)">
+  <rect width="1200" height="340" fill="url(#bg)"/>
+    <circle cx="683" cy="360" r="4" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="9.8s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="9.8s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1117" cy="360" r="3" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1059" cy="360" r="4" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="7.3s" begin="4.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="7.3s" begin="4.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="163" cy="360" r="4" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="7.6s" begin="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="7.6s" begin="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1178" cy="360" r="3" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="13.6s" begin="6.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="13.6s" begin="6.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="146" cy="360" r="8" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="11.1s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="11.1s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="472" cy="360" r="3" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="10.9s" begin="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="10.9s" begin="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="878" cy="360" r="4" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="10.8s" begin="5.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="10.8s" begin="5.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1167" cy="360" r="4" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="7.7s" begin="5.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="7.7s" begin="5.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="404" cy="360" r="5" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="7.7s" begin="7.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="7.7s" begin="7.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1175" cy="360" r="3" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="11.3s" begin="5.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="11.3s" begin="5.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1108" cy="360" r="6" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="12.4s" begin="4.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="12.4s" begin="4.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="948" cy="360" r="5" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="9.1s" begin="7.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="9.1s" begin="7.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="519" cy="360" r="3" fill="#FFFFFF" opacity="0">
+      <animate attributeName="cy" from="360" to="-20" dur="11.0s" begin="5.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.25;0" dur="11.0s" begin="5.3s" repeatCount="indefinite"/>
+    </circle>
+  <path d="M 0 300 Q 75.0 286 150.0 300 T 300 300 Q 375.0 286 450.0 300 T 600 300 Q 675.0 286 750.0 300 T 900 300 Q 975.0 286 1050.0 300 T 1200 300 Q 1275.0 286 1350.0 300 T 1500 300 Q 1575.0 286 1650.0 300 T 1800 300 Q 1875.0 286 1950.0 300 T 2100 300 Q 2175.0 286 2250.0 300 T 2400 300 Q 2475.0 286 2550.0 300 T 2700 300 Q 2775.0 286 2850.0 300 T 3000 300 V 340 H 0 Z" fill="#FFFFFF" opacity="0.08">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="9s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 0 318 Q 60.0 308 120.0 318 T 240 318 Q 300.0 308 360.0 318 T 480 318 Q 540.0 308 600.0 318 T 720 318 Q 780.0 308 840.0 318 T 960 318 Q 1020.0 308 1080.0 318 T 1200 318 Q 1260.0 308 1320.0 318 T 1440 318 Q 1500.0 308 1560.0 318 T 1680 318 Q 1740.0 308 1800.0 318 T 1920 318 Q 1980.0 308 2040.0 318 T 2160 318 Q 2220.0 308 2280.0 318 T 2400 318 Q 2460.0 308 2520.0 318 T 2640 318 Q 2700.0 308 2760.0 318 T 2880 318 V 340 H 0 Z" fill="#FFFFFF" opacity="0.1">
+    <animateTransform attributeName="transform" type="translate" from="-240 0" to="0 0" dur="6s" repeatCount="indefinite"/>
+  </path>
+
+  <g class="rise d1"><text x="70" y="140" class="t1">BMI Calculator</text></g>
+  <g class="rise d2"><text x="72" y="186" class="t2">Calculate, track and reach a healthy weight.</text></g>
+  <g class="rise d3">
+    <rect x="72" y="218" width="96" height="34" rx="17" fill="#FFFFFF" opacity="0.92"/>
+    <text x="120" y="241" text-anchor="middle" class="chip">Flutter</text>
+    <rect x="180" y="218" width="104" height="34" rx="17" fill="#FFFFFF" opacity="0.92"/>
+    <text x="232" y="241" text-anchor="middle" class="chip">Android</text>
+    <rect x="296" y="218" width="130" height="34" rx="17" fill="#FFFFFF" opacity="0.92"/>
+    <text x="361" y="241" text-anchor="middle" class="chip">Dark mode</text>
+  </g>
+
+  <g class="gauge">
+      <path d="M 827.0 215.0 A 118 118 0 0 1 837.3 166.8" stroke="#1976D2" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M 839.2 162.8 A 118 118 0 0 1 906.4 103.5" stroke="#43A047" stroke-width="22" fill="none" stroke-linecap="butt"/>
+      <path d="M 910.7 102.1 A 118 118 0 0 1 979.3 102.1" stroke="#EF6C00" stroke-width="22" fill="none" stroke-linecap="butt"/>
+      <path d="M 983.6 103.5 A 118 118 0 0 1 1063.0 215.0" stroke="#E53935" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <text x="811.1" y="157.0" text-anchor="middle" class="tick">18.5</text>
+      <text x="899.3" y="79.2" text-anchor="middle" class="tick">25</text>
+      <text x="990.7" y="79.2" text-anchor="middle" class="tick">30</text>
+    <g filter="url(#glow)">
+      <line x1="945" y1="215" x2="945" y2="123" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="-90.0 945 215; 61.2 945 215; -75.6 945 215; 18.0 945 215; -43.2 945 215; -33.1 945 215; -33.1 945 215" keyTimes="0; 0.16; 0.32; 0.46; 0.6; 0.72; 1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0 0 1 1"/>
+      </line>
+    </g>
+    <circle cx="945" cy="215" r="13" fill="#FFFFFF"/>
+    <circle cx="945" cy="215" r="6" fill="#00897B"/>
+    <text x="945" y="273" text-anchor="middle" class="val">22.9</text>
+    <rect x="899" y="285" width="92" height="28" rx="14" fill="#FFFFFF" opacity="0.95"/>
+    <text x="945" y="305" text-anchor="middle" class="cat">Normal</text>
+  </g>
+  </g>
+</svg>

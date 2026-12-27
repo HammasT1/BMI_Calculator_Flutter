@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="BMI categories: Underweight below 18.5, Normal 18.5 to 24.9, Overweight 25 to 29.9, Obese 30 and above">
+  <defs>
+    <clipPath id="bar"><rect x="40" y="62" width="820" height="22" rx="11.0"/></clipPath>
+  </defs>
+  <style>
+    .lbl { font: 700 16px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    .rng { font: 500 13px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #8B949E; }
+    .seg { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow .6s ease-out forwards; }
+    .s0 { animation-delay: .1s; } .s1 { animation-delay: .4s; } .s2 { animation-delay: .7s; } .s3 { animation-delay: 1s; }
+    .l0, .l1, .l2, .l3 { opacity: 0; animation: fade .5s ease-out forwards; }
+    .l0 { animation-delay: .3s; } .l1 { animation-delay: .6s; } .l2 { animation-delay: .9s; } .l3 { animation-delay: 1.2s; }
+    .mk { opacity: 0; animation: fade .4s ease-out 1.4s forwards; }
+    .mv { font: 800 15px 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #FFFFFF; }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes fade { to { opacity: 1; } }
+  </style>
+  <g clip-path="url(#bar)">
+    <rect class="seg s0" x="40.0" y="62" width="112.8" height="22" fill="#1976D2"/>
+    <rect class="seg s1" x="156.8" y="62" width="209.2" height="22" fill="#43A047"/>
+    <rect class="seg s2" x="370.0" y="62" width="160.0" height="22" fill="#EF6C00"/>
+    <rect class="seg s3" x="534.0" y="62" width="326.0" height="22" fill="#E53935"/>
+  </g>
+    <text class="lbl l0" x="97.4" y="114" text-anchor="middle" fill="#1976D2">Underweight</text>
+    <text class="rng l0" x="97.4" y="134" text-anchor="middle">&lt; 18.5</text>
+    <text class="lbl l1" x="261.4" y="114" text-anchor="middle" fill="#43A047">Normal</text>
+    <text class="rng l1" x="261.4" y="134" text-anchor="middle">18.5 – 24.9</text>
+    <text class="lbl l2" x="450.0" y="114" text-anchor="middle" fill="#EF6C00">Overweight</text>
+    <text class="rng l2" x="450.0" y="134" text-anchor="middle">25 – 29.9</text>
+    <text class="lbl l3" x="696.0" y="114" text-anchor="middle" fill="#E53935">Obese</text>
+    <text class="rng l3" x="696.0" y="134" text-anchor="middle">≥ 30</text>
+  <g class="mk">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-193.5 0;-0.0 0;150.9 0;364.1 0;-0.0 0;-0.0 0" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="9s" begin="1.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+      <rect x="273.1" y="10" width="52" height="28" rx="14" fill="#00897B"/>
+      <path d="M 292.1 37 L 299.1 46 L 306.1 37 Z" fill="#00897B"/>
+      <text x="299.1" y="29" text-anchor="middle" class="mv">BMI</text>
+      <circle cx="299.1" cy="73.0" r="9" fill="#FFFFFF" stroke="#00897B" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
