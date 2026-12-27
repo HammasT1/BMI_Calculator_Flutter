@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'app_theme.dart';
 import 'bmi_record.dart';
 import 'category_style.dart';
+import 'goal.dart';
 import 'history_storage.dart';
+import 'progress_chart.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -14,6 +16,7 @@ class HistoryScreen extends StatefulWidget {
 
 class _HistoryScreenState extends State<HistoryScreen> {
   List<BMIRecord>? _records;
+  WeightGoal? _goal;
 
   static const _months = [
     'Jan',
@@ -38,7 +41,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   Future<void> _load() async {
     final records = await HistoryStorage.load();
-    if (mounted) setState(() => _records = records);
+    final goal = await GoalStorage.load();
+    if (mounted) {
+      setState(() {
+        _records = records;
+        _goal = goal;
+      });
+    }
   }
 
   String _formatDate(DateTime d) {
@@ -178,8 +187,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget _buildList(List<BMIRecord> records) {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
-      itemCount: records.length,
-      itemBuilder: (context, index) {
+      // First item is the progress chart, then one card per result.
+      itemCount: records.length + 1,
+      itemBuilder: (context, item) {
+        if (item == 0) {
+          return ProgressChart(records: records, goal: _goal);
+        }
+        final index = item - 1;
         final record = records[index];
         final color = categoryColor(
           record.category,
