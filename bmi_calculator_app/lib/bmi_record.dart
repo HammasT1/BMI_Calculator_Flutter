@@ -19,25 +19,25 @@ class BMIRecord {
   });
 
   Map<String, dynamic> toJson() => {
-        'bmi': bmi,
-        'category': category,
-        'weightKg': weightKg,
-        'heightCm': heightCm,
-        'unitSystem': unitSystem.name,
-        'date': date.toIso8601String(),
-      };
+    'bmi': bmi,
+    'category': category,
+    'weightKg': weightKg,
+    'heightCm': heightCm,
+    'unitSystem': unitSystem.name,
+    'date': date.toIso8601String(),
+  };
 
   factory BMIRecord.fromJson(Map<String, dynamic> json) => BMIRecord(
-        bmi: (json['bmi'] as num).toDouble(),
-        category: json['category'] as String,
-        weightKg: (json['weightKg'] as num).toDouble(),
-        heightCm: (json['heightCm'] as num).toDouble(),
-        unitSystem: UnitSystem.values.firstWhere(
-          (u) => u.name == json['unitSystem'],
-          orElse: () => UnitSystem.metric,
-        ),
-        date: DateTime.parse(json['date'] as String),
-      );
+    bmi: (json['bmi'] as num).toDouble(),
+    category: json['category'] as String,
+    weightKg: (json['weightKg'] as num).toDouble(),
+    heightCm: (json['heightCm'] as num).toDouble(),
+    unitSystem: UnitSystem.values.firstWhere(
+      (u) => u.name == json['unitSystem'],
+      orElse: () => UnitSystem.metric,
+    ),
+    date: DateTime.parse(json['date'] as String),
+  );
 
   /// Weight and height in the units the user entered them in.
   String get measurementsLabel {

@@ -5,6 +5,7 @@ import 'bmi_calculator.dart';
 import 'bmi_record.dart';
 import 'category_style.dart';
 import 'goal.dart';
+import 'gradient_button.dart';
 import 'history_storage.dart';
 
 class GoalScreen extends StatefulWidget {
@@ -122,8 +123,9 @@ class _GoalScreenState extends State<GoalScreen> {
   }
 
   void _startEditing() {
-    _targetController.text =
-        _goal == null ? '' : _toDisplay(_goal!.targetKg).toStringAsFixed(1);
+    _targetController.text = _goal == null
+        ? ''
+        : _toDisplay(_goal!.targetKg).toStringAsFixed(1);
     setState(() {
       _editing = true;
       _error = null;
@@ -163,7 +165,11 @@ class _GoalScreenState extends State<GoalScreen> {
           ),
         ),
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: AppTheme.accent(context)))
+            ? Center(
+                child: CircularProgressIndicator(
+                  color: AppTheme.accent(context),
+                ),
+              )
             : SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
                 child: _buildContent(),
@@ -193,14 +199,14 @@ class _GoalScreenState extends State<GoalScreen> {
   }
 
   Widget _title(String text) => Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: AppTheme.accent(context),
-        ),
-      );
+    text,
+    textAlign: TextAlign.center,
+    style: TextStyle(
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      color: AppTheme.accent(context),
+    ),
+  );
 
   Widget _buildNoData() {
     return _card([
@@ -223,14 +229,18 @@ class _GoalScreenState extends State<GoalScreen> {
     final healthyMin = _weightForBmi(18.5);
     final healthyMax = _weightForBmi(24.9);
     final typed = double.tryParse(_targetController.text.trim());
-    final previewBmi = typed != null && typed > 0 ? _bmiForWeight(_toKg(typed)) : null;
+    final previewBmi = typed != null && typed > 0
+        ? _bmiForWeight(_toKg(typed))
+        : null;
 
     return _card([
       _title(_goal == null ? 'Set Your Goal' : 'Change Your Goal'),
       const SizedBox(height: 16),
       _infoRow('Current weight', _fmt(_latest!.weightKg)),
-      _infoRow('Healthy range for your height',
-          '${_toDisplay(healthyMin).toStringAsFixed(1)} – ${_fmt(healthyMax)}'),
+      _infoRow(
+        'Healthy range for your height',
+        '${_toDisplay(healthyMin).toStringAsFixed(1)} – ${_fmt(healthyMax)}',
+      ),
       const SizedBox(height: 20),
       TextField(
         controller: _targetController,
@@ -281,7 +291,9 @@ class _GoalScreenState extends State<GoalScreen> {
     final remaining = goal.remainingKg(current);
     final change = (current - goal.startKg).abs();
     final accent = AppTheme.accent(context);
-    final progressColor = reached ? categoryColor('Normal', dark: AppTheme.isDark(context)) : accent;
+    final progressColor = reached
+        ? categoryColor('Normal', dark: AppTheme.isDark(context))
+        : accent;
 
     return _card([
       _title(reached ? 'Goal reached! 🎉' : 'Your Progress'),
@@ -314,7 +326,9 @@ class _GoalScreenState extends State<GoalScreen> {
                     ),
                     Text(
                       'complete',
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -338,7 +352,9 @@ class _GoalScreenState extends State<GoalScreen> {
               ? '${goal.isLoss ? 'Lost' : 'Gained'} ${_fmt(change)} so far'
               : 'Moved ${_fmt(change)} away from your goal',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
       const SizedBox(height: 20),
@@ -375,7 +391,9 @@ class _GoalScreenState extends State<GoalScreen> {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -407,40 +425,11 @@ class _GoalScreenState extends State<GoalScreen> {
     );
   }
 
-  Widget _gradientButton(String label, VoidCallback onPressed) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Colors.teal, Colors.tealAccent],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.teal.withValues(alpha: 0.4),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ElevatedButton(
+  Widget _gradientButton(String label, VoidCallback onPressed) =>
+      GradientButton(
+        label: label,
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
+        fontSize: 18,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+      );
 }

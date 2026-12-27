@@ -16,8 +16,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
   List<BMIRecord>? _records;
 
   static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
 
   @override
@@ -125,10 +135,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
           ),
         ),
         child: records == null
-            ? Center(child: CircularProgressIndicator(color: AppTheme.accent(context)))
+            ? Center(
+                child: CircularProgressIndicator(
+                  color: AppTheme.accent(context),
+                ),
+              )
             : records.isEmpty
-                ? _buildEmpty()
-                : _buildList(records),
+            ? _buildEmpty()
+            : _buildList(records),
       ),
     );
   }
@@ -143,12 +157,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
           const SizedBox(height: 12),
           Text(
             'No results yet',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: accent),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: accent,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
             'Your BMI calculations will appear here.',
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),
@@ -161,7 +181,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
       itemCount: records.length,
       itemBuilder: (context, index) {
         final record = records[index];
-        final color = categoryColor(record.category, dark: AppTheme.isDark(context));
+        final color = categoryColor(
+          record.category,
+          dark: AppTheme.isDark(context),
+        );
         return Dismissible(
           key: ObjectKey(record),
           direction: DismissDirection.endToStart,
@@ -179,9 +202,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
           child: Card(
             margin: const EdgeInsets.only(bottom: 12),
             elevation: 3,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
               leading: Container(
                 width: 56,
                 height: 56,
@@ -200,7 +228,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 record.category,
                 style: TextStyle(fontWeight: FontWeight.w600, color: color),
               ),
-              subtitle: Text('${record.measurementsLabel}\n${_formatDate(record.date)}'),
+              subtitle: Text(
+                '${record.measurementsLabel}\n${_formatDate(record.date)}',
+              ),
               isThreeLine: true,
             ),
           ),

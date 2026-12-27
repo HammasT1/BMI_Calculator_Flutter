@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_theme.dart';
+import 'scrollable_centered.dart';
+import 'gradient_button.dart';
 
 import 'category_style.dart';
 
@@ -10,10 +12,11 @@ class BMIResultScreen extends StatefulWidget {
   const BMIResultScreen({super.key, required this.bmi, required this.category});
 
   @override
-  _BMIResultScreenState createState() => _BMIResultScreenState();
+  State<BMIResultScreen> createState() => _BMIResultScreenState();
 }
 
-class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProviderStateMixin {
+class _BMIResultScreenState extends State<BMIResultScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
@@ -24,9 +27,10 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
       duration: const Duration(seconds: 1),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
     _controller.forward();
   }
 
@@ -75,8 +79,8 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
             end: Alignment.bottomCenter,
           ),
         ),
-        child: Center(
-          child: ScaleTransition(
+        child: ScrollableCentered(
+          ScaleTransition(
             scale: _scaleAnimation,
             child: Card(
               elevation: 12,
@@ -130,7 +134,10 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                       ),
                       const SizedBox(height: 16),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           color: _categoryColor,
                           borderRadius: BorderRadius.circular(24),
@@ -145,55 +152,9 @@ class _BMIResultScreenState extends State<BMIResultScreen> with SingleTickerProv
                         ),
                       ),
                       const SizedBox(height: 32),
-                      GestureDetector(
-                        onTapDown: (_) {
-                          _controller.reverse();
-                        },
-                        onTapUp: (_) {
-                          _controller.forward();
-                          Navigator.pop(context);
-                        },
-                        child: ScaleTransition(
-                          scale: Tween<double>(begin: 1.0, end: 0.95).animate(
-                            CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-                          ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Colors.teal, Colors.tealAccent],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.teal.withValues(alpha: 0.4),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ElevatedButton(
-                              onPressed: null, // Handled by GestureDetector
-                              style: ElevatedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 18),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                backgroundColor: Colors.transparent,
-                                shadowColor: Colors.transparent,
-                              ),
-                              child: const Text(
-                                'Back',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      GradientButton(
+                        label: 'Back',
+                        onPressed: () => Navigator.pop(context),
                       ),
                     ],
                   ),

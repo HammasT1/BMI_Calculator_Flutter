@@ -33,16 +33,16 @@ class WeightGoal {
   bool isReached(double currentKg) => remainingKg(currentKg) < 0.1;
 
   Map<String, dynamic> toJson() => {
-        'targetKg': targetKg,
-        'startKg': startKg,
-        'createdAt': createdAt.toIso8601String(),
-      };
+    'targetKg': targetKg,
+    'startKg': startKg,
+    'createdAt': createdAt.toIso8601String(),
+  };
 
   factory WeightGoal.fromJson(Map<String, dynamic> json) => WeightGoal(
-        targetKg: (json['targetKg'] as num).toDouble(),
-        startKg: (json['startKg'] as num).toDouble(),
-        createdAt: DateTime.parse(json['createdAt'] as String),
-      );
+    targetKg: (json['targetKg'] as num).toDouble(),
+    startKg: (json['startKg'] as num).toDouble(),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+  );
 }
 
 /// Saves the weight goal on the device.

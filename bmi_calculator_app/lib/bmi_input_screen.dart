@@ -1,20 +1,24 @@
 import 'package:bmi_calculator_app/bmi_result_screen.dart';
 import 'package:flutter/material.dart';
 import 'app_theme.dart';
+import 'scrollable_centered.dart';
+import 'gradient_button.dart';
 import 'bmi_calculator.dart';
 import 'bmi_record.dart';
 import 'goal_screen.dart';
 import 'history_screen.dart';
 import 'history_storage.dart';
+import 'reminder_screen.dart';
 
 class BMIInputScreen extends StatefulWidget {
   const BMIInputScreen({super.key});
 
   @override
-  _BMIInputScreenState createState() => _BMIInputScreenState();
+  State<BMIInputScreen> createState() => _BMIInputScreenState();
 }
 
-class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProviderStateMixin {
+class _BMIInputScreenState extends State<BMIInputScreen>
+    with SingleTickerProviderStateMixin {
   final _weightController = TextEditingController();
   final _heightController = TextEditingController();
   final _feetController = TextEditingController();
@@ -30,9 +34,10 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
       duration: const Duration(seconds: 1),
       vsync: this,
     );
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
     _controller.forward();
   }
 
@@ -59,9 +64,11 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
 
     final weight = double.tryParse(_weightController.text);
     if (weight != null) {
-      _weightController.text = _format(newSystem == UnitSystem.imperial
-          ? BMICalculator.kgToLb(weight)
-          : BMICalculator.lbToKg(weight));
+      _weightController.text = _format(
+        newSystem == UnitSystem.imperial
+            ? BMICalculator.kgToLb(weight)
+            : BMICalculator.lbToKg(weight),
+      );
     }
 
     if (newSystem == UnitSystem.imperial) {
@@ -89,7 +96,9 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
   double? _weightInKg() {
     final weight = double.tryParse(_weightController.text);
     if (weight == null) return null;
-    return _unitSystem == UnitSystem.metric ? weight : BMICalculator.lbToKg(weight);
+    return _unitSystem == UnitSystem.metric
+        ? weight
+        : BMICalculator.lbToKg(weight);
   }
 
   double? _heightInCm() {
@@ -101,7 +110,9 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
     final inches = _inchesController.text.trim().isEmpty
         ? 0.0
         : double.tryParse(_inchesController.text);
-    if (feet == null || inches == null || inches < 0 || inches >= 12) return null;
+    if (feet == null || inches == null || inches < 0 || inches >= 12) {
+      return null;
+    }
     return BMICalculator.feetInchesToCm(feet, inches);
   }
 
@@ -181,16 +192,21 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
     final height = _heightInCm();
 
     if (weight != null && weight > 0 && height != null && height > 0) {
-      final bmi = BMICalculator.calculateBMI(weight, height / 100); // Convert cm to meters
+      final bmi = BMICalculator.calculateBMI(
+        weight,
+        height / 100,
+      ); // Convert cm to meters
       final category = BMICalculator.getBMICategory(bmi);
-      HistoryStorage.add(BMIRecord(
-        bmi: bmi,
-        category: category,
-        weightKg: weight,
-        heightCm: height,
-        unitSystem: _unitSystem,
-        date: DateTime.now(),
-      ));
+      HistoryStorage.add(
+        BMIRecord(
+          bmi: bmi,
+          category: category,
+          weightKg: weight,
+          heightCm: height,
+          unitSystem: _unitSystem,
+          date: DateTime.now(),
+        ),
+      );
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -211,17 +227,29 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'BMI Calculator',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 24,
-            color: Colors.white,
+        // Shrinks the title on narrow phones so it never collides with the icons.
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'BMI Calculator',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 24,
+              color: Colors.white,
+            ),
           ),
         ),
         centerTitle: true,
         actions: [
           const ThemeModeButton(),
+          IconButton(
+            icon: const Icon(Icons.notifications, color: Colors.white),
+            tooltip: 'Reminders',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ReminderScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.flag, color: Colors.white),
             tooltip: 'Goal',
@@ -262,9 +290,8 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
             end: Alignment.bottomCenter,
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-          child: FadeTransition(
+        child: ScrollableCentered(
+          FadeTransition(
             opacity: _fadeAnimation,
             child: Center(
               child: Card(
@@ -291,64 +318,22 @@ class _BMIInputScreenState extends State<BMIInputScreen> with SingleTickerProvid
                       const SizedBox(height: 20),
                       TextField(
                         controller: _weightController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         decoration: _inputDecoration(
-                          _unitSystem == UnitSystem.metric ? 'Weight (kg)' : 'Weight (lb)',
+                          _unitSystem == UnitSystem.metric
+                              ? 'Weight (kg)'
+                              : 'Weight (lb)',
                           Icons.fitness_center,
                         ),
                       ),
                       const SizedBox(height: 16),
                       _buildHeightInput(),
                       const SizedBox(height: 32),
-                      GestureDetector(
-                        onTapDown: (_) {
-                          _controller.reverse();
-                        },
-                        onTapUp: (_) {
-                          _controller.forward();
-                          _calculateBMI();
-                        },
-                        child: ScaleTransition(
-                          scale: Tween<double>(begin: 1.0, end: 0.95).animate(
-                            CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-                          ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Colors.teal, Colors.tealAccent],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.teal.withValues(alpha: 0.4),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ElevatedButton(
-                              onPressed: null, // Handled by GestureDetector
-                              style: ElevatedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 18),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                backgroundColor: Colors.transparent,
-                                shadowColor: Colors.transparent,
-                              ),
-                              child: const Text(
-                                'Calculate BMI',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      GradientButton(
+                        label: 'Calculate BMI',
+                        onPressed: _calculateBMI,
                       ),
                     ],
                   ),
