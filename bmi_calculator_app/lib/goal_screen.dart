@@ -7,6 +7,7 @@ import 'category_style.dart';
 import 'goal.dart';
 import 'gradient_button.dart';
 import 'history_storage.dart';
+import 'scrollable_centered.dart';
 
 class GoalScreen extends StatefulWidget {
   /// Units to show weights in.
@@ -170,9 +171,10 @@ class _GoalScreenState extends State<GoalScreen> {
                   color: AppTheme.accent(context),
                 ),
               )
-            : SingleChildScrollView(
+            // Fills the screen (so the background reaches the bottom) and scrolls when needed.
+            : ScrollableCentered(
+                _buildContent(),
                 padding: const EdgeInsets.all(20),
-                child: _buildContent(),
               ),
       ),
     );
